@@ -1,0 +1,481 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and portal role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "customer", "supplier"]
+        },
+        "partyId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator access grant document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    },
+    "Party": {
+      "title": "Party",
+      "description": "Customer or supplier account with running ledger summary.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "partyType": {
+          "type": "string",
+          "enum": ["customer", "supplier"]
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "mobile": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "linkedEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "openingBalance": {
+          "type": "number"
+        },
+        "totalBilled": {
+          "type": "number"
+        },
+        "totalPaid": {
+          "type": "number"
+        },
+        "currentDue": {
+          "type": "number"
+        },
+        "totalPieces": {
+          "type": "number"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "partyType",
+        "code",
+        "mobile",
+        "address",
+        "linkedEmail",
+        "openingBalance",
+        "totalBilled",
+        "totalPaid",
+        "currentDue",
+        "totalPieces",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LedgerEntry": {
+      "title": "LedgerEntry",
+      "description": "Excel-style sharee ledger transaction row (date, description, quantity, rate, total, payment, remarks).",
+      "type": "object",
+      "properties": {
+        "partyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "partyLinkedEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "date": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "entryType": {
+          "type": "string",
+          "enum": ["sale", "payment"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "price": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "payment": {
+          "type": "number"
+        },
+        "remarks": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "invoiceId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "partyId",
+        "partyLinkedEmail",
+        "date",
+        "entryType",
+        "description",
+        "quantity",
+        "price",
+        "total",
+        "payment",
+        "remarks",
+        "invoiceId",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Formal printable invoice with itemized sharee rows and QR verification code.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 60
+        },
+        "verificationCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "partyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "partyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "partyMobile": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "partyAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "partyType": {
+          "type": "string",
+          "enum": ["customer", "supplier"]
+        },
+        "partyLinkedEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "issueDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "items": {
+          "type": "array"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "shippingCharge": {
+          "type": "number"
+        },
+        "taxPercent": {
+          "type": "number"
+        },
+        "taxAmount": {
+          "type": "number"
+        },
+        "previousDue": {
+          "type": "number"
+        },
+        "grandTotal": {
+          "type": "number"
+        },
+        "paidAmount": {
+          "type": "number"
+        },
+        "dueAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["paid", "partial", "unpaid", "cancelled"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "invoiceNumber",
+        "verificationCode",
+        "partyId",
+        "partyName",
+        "partyMobile",
+        "partyAddress",
+        "partyType",
+        "partyLinkedEmail",
+        "issueDate",
+        "dueDate",
+        "items",
+        "subtotal",
+        "discount",
+        "shippingCharge",
+        "taxPercent",
+        "taxAmount",
+        "previousDue",
+        "grandTotal",
+        "paidAmount",
+        "dueAmount",
+        "status",
+        "notes",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InvoiceVerification": {
+      "title": "InvoiceVerification",
+      "description": "PII-free public invoice verification summary keyed by QR verificationCode.",
+      "type": "object",
+      "properties": {
+        "verificationCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "invoiceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 60
+        },
+        "businessName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "partyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "issueDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "grandTotal": {
+          "type": "number"
+        },
+        "paidAmount": {
+          "type": "number"
+        },
+        "dueAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["paid", "partial", "unpaid", "cancelled"]
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "totalPieces": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "verificationCode",
+        "invoiceId",
+        "invoiceNumber",
+        "businessName",
+        "partyName",
+        "issueDate",
+        "grandTotal",
+        "paidAmount",
+        "dueAmount",
+        "status",
+        "itemCount",
+        "totalPieces",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and RBAC role assignments."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin UIDs authorized to manage parties, ledgers, and invoices."
+    },
+    "/parties/{partyId}": {
+      "schema": { "$ref": "#/entities/Party" },
+      "description": "Customers and suppliers managed by Sukdeb Sharee Center."
+    },
+    "/parties/{partyId}/entries/{entryId}": {
+      "schema": { "$ref": "#/entities/LedgerEntry" },
+      "description": "Sharee ledger rows belonging to a specific party."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Issued invoices with itemized sharee billing and QR verification metadata."
+    },
+    "/invoiceVerifications/{verificationCode}": {
+      "schema": { "$ref": "#/entities/InvoiceVerification" },
+      "description": "PII-free public verification lookup documents for QR code scanning."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Sukdeb Sharee Center",
+  "description": "Modern Material 3 wholesale sharee ledger, customer and supplier accounting, printable invoicing, and QR verification powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
